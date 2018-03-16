@@ -31,6 +31,14 @@ cpanm --sudo --reinstall --verbose --configure-args="MP_CCOPTS=-std=gnu89" mod_p
 perl Makefile.PL MP_CCOPTS=-std=gnu89
 ```
 
+
+### Installing libapreq.
+
+1. Download source from [apache website](http://httpd.apache.org/apreq/).
+2. Build from source following steps in INSTALL file. 
+3. Make sure the `mod_apreq.so` is loaded in the httpd.conf file. 
+
+
 ### Creating the courses directory
 
 ```
