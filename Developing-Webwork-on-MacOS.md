@@ -21,12 +21,33 @@ brew install apache2
 
 This will install a number of dependencies as well as apache2 (version 2.4 currently).  To test if apache installed correctly, go to a webpage and enter `localhost:8080`, because the home-brew version puts the default port at 8080.  This will need to be changed later as we will show.  
 
-### CPAN Minus
+### perlbrew
 
-To install perl packages, the command line tool `cpanm` is quite nice and I use it instead of cpan.  To install it to use with perl:
+`perlbrew` is a very handy software package to manage different versions of perl.  In addition, it makes working on MACOS and other operating systems nice as upgrades are made.  To install `perlbrew`
 
 ```
-curl -L https://cpanmin.us | perl - --sudo App::cpanminus
+curl -L https://install.perlbrew.pl | bash
+```
+and if `curl` is not installed use `brew` to install it with `brew install curl`.  
+
+Now, you need to install a particular version of perlbrew for example if you are installed 5.26.3, type:
+```
+perlbrew install -Duseithreads perl-5.16.3
+perlbrew switch perl-5.16.3
+```
+
+and note that if some tests fail, but it still probably will work you may need to force it with
+```
+perlbrew --force install -Duseithreads perl-5.16.3
+```
+
+
+#### CPAN Minus
+
+To install perl packages, the command line tool `cpanm` is quite nice and I use it instead of cpan and if you have installed perlbrew as above, `perlbrew` comes with a handy installer that work across versions of perl:
+
+```
+perlbrew install-cpanm
 ```
 
 
@@ -203,4 +224,3 @@ cp site.conf.dist site.conf
 cp webwork.apache2.4-config.dist webwork.apache2.4-config
 cp localOverrides.conf.dist localOverrides.conf
 ```
-
