@@ -74,6 +74,12 @@ cd ~/.cpanm/latest-build/mod_perl-2.0.10
 perl Makefile.PL MP_CCOPTS=-std=gnu89
 ```
 
+or more-recently (mojave) make sure that openssl is installed via `brew` and 
+```
+perl Makefile.PL --libs="-L/usr/local/opt/openssl/lib/ -lmysqlclient -lssl -lcrypto" MP_CCOPTS=-std=gnu89
+```
+
+
 To copy the `mod_perl.so` file to the correct place:
 
 ```
