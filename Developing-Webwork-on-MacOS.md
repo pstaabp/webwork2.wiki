@@ -88,6 +88,18 @@ To copy the `mod_perl.so` file to the correct place:
 cp ~/.cpanm/latest-build/mod_perl-2.0.10/src/modules/perl/mod_perl.so /usr/local/lib/httpd/modules/
 ```
 
+### Installing the DBD::mysql perl package
+
+There is often problems arising from installing the mysql perl package.  First, if
+```
+cpanm DBD::mysql
+```
+fails, then cd to the working directory--it will say where it is. I have found that:
+```
+perl Makefile.PL --cflags="-I/usr/local/Cellar/mariadb/10.4.6/include/mysql -I/usr/local/Cellar/mariadb/10.4.6/include -I/usr/local/opt/openssl/include/openssl" --libs="-L/usr/local/opt/openssl/lib -L/usr/local/lib -lmysqlclient"
+```
+then `make && make install` worked.  Note: change the location of the mysql (mariadb) files above to the current version.  
+
 ### install Apache2::Status module
 
 Type:
