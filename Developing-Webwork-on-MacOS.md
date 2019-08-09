@@ -1,4 +1,4 @@
-This document goes through setting up an apache web server with all the needed pieces to run on MacOS. This was last tested on macOS Sierra (10.12). 
+This document goes through setting up an apache web server with all the needed pieces to run on MacOS. This was last tested on macOS Mojave (10.14). 
 
 
 
@@ -32,8 +32,8 @@ and if `curl` is not installed use `brew` to install it with `brew install curl`
 
 Now, you need to install a particular version of perlbrew for example if you are installed 5.26.3, type:
 ```
-perlbrew install -Duseithreads perl-5.16.3
-perlbrew switch perl-5.16.3
+perlbrew install -Duseithreads perl-5.26.3
+perlbrew switch perl-5.26.3
 ```
 
 and note that if some tests fail, but it still probably will work you may need to force it with
@@ -72,11 +72,13 @@ and if it shows the file then it was successfully created. If not you may need t
 ```
 cd ~/.cpanm/latest-build/mod_perl-2.0.10
 perl Makefile.PL MP_CCOPTS=-std=gnu89
+make && make install
 ```
 
 or more-recently (mojave) make sure that openssl is installed via `brew` and 
 ```
 perl Makefile.PL --libs="-L/usr/local/opt/openssl/lib/ -lmysqlclient -lssl -lcrypto" MP_CCOPTS=-std=gnu89
+make && make install
 ```
 
 
